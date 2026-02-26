@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <title>Mentor Dashboard</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <div class="dashboard">
+        <aside class="sidebar">
+            <div class="sidebar-logo-container">
+                <img src="logo.png" alt="Logo" class="sidebar-logo">
+                <div class="sidebar-title">Marg Darshak<br>Portal</div>
+            </div>
+            <h2>Mentor Panel</h2>
+            <ul>
+                <li onclick="showTab('overview')">Overview</li>
+                <li onclick="showTab('scheduleSession')">Schedule Session</li>
+                <li onclick="showTab('logSession')">Log Interaction</li>
+                <li onclick="showTab('menteeProgress')">Update Progress</li>
+                <li onclick="showTab('grievance')" style="color:#ef4444;">Grievance Redressal</li>
+                <li onclick="logout()">Logout</li>
+            </ul>
+        </aside>
+
+        <main class="content">
+
+            <div id="overview" class="tab active">
+                <h2>Welcome <span id="userName"></span></h2>
+                <h3>Assigned Mentees:</h3>
+                <ul id="menteeList"></ul>
+            </div>
+
+            <div id="scheduleSession" class="tab">
+                <h2>Schedule Session</h2>
+                <h3>Set a meeting with your Mentee</h3>
+                <select id="scheduleMenteeSelect">
+                    <option value="">Select Mentee</option>
+                </select>
+                <input type="datetime-local" id="sessionDate">
+                <input type="text" id="sessionLink" placeholder="Meeting Link or Location">
+                <button onclick="scheduleSession()">Notify Mentee</button>
+            </div>
+
+            <div id="logSession" class="tab">
+                <h2>Structured Interaction Logs</h2>
+                <h3>Log previous session</h3>
+                <select id="menteeSelect">
+                    <option value="">Select Mentee</option>
+                </select>
+                <input type="date" id="logDate">
+                <input type="number" id="logDuration" placeholder="Duration (mins)">
+                <textarea id="sessionNote" placeholder="Detailed Session Notes"></textarea>
+                <button onclick="logSession()">Save Log</button>
+            </div>
+
+            <div id="menteeProgress" class="tab">
+                <h2>Academic & Risk Monitoring</h2>
+                <h3>Update Student Progress</h3>
+                <select id="progressMenteeSelect">
+                    <option value="">Select Mentee</option>
+                </select>
+                <input type="number" id="progressAttendance" placeholder="Current Attendance %" min="0" max="100">
+                <input type="number" id="progressMarks" placeholder="Average Marks %" min="0" max="100">
+                <select id="emotionalStatus">
+                    <option value="">Select Emotional Risk Status</option>
+                    <option value="Low">Low Risk</option>
+                    <option value="Medium">Medium Risk</option>
+                    <option value="High">High Risk</option>
+                </select>
+                <button onclick="updateProgress()">Save Progress</button>
+            </div>
+
+            <div id="grievance" class="tab">
+                <h2>Anonymous Grievance Redressal</h2>
+                <div
+                    style="background:rgba(239, 68, 68, 0.1); padding: 20px; border-radius: 8px; border: 1px solid rgba(239, 68, 68, 0.3); margin-bottom: 25px;">
+                    <h3 style="margin-top:0; color:#ef4444;">Submit a Formal Grievance</h3>
+                    <p style="font-size:13px; margin-bottom:15px;">If you face systemic issues, severe uncooperative
+                        behavior, or a major administrative failure, you may submit a formal grievance. This is sent
+                        directly to higher authorities.</p>
+
+                    <textarea id="grievanceText" placeholder="Describe the grievance in detail..."
+                        style="min-height: 100px; margin-bottom: 10px;"></textarea>
+
+                    <label
+                        style="display:flex; align-items:center; gap:10px; font-size:14px; margin-bottom: 15px; cursor:pointer;">
+                        <input type="checkbox" id="grievanceAnonymous" style="width: auto;">
+                        Submit Anonymously (Hide my identity)
+                    </label>
+
+                    <button onclick="submitGrievance()" style="background:#ef4444;">Formally Submit Grievance</button>
+                    <p id="grievanceStatus" style="margin-top:10px; color:#10b981;"></p>
+                </div>
+
+                <h3>My Grievances History</h3>
+                <ul id="myGrievanceList" style="list-style:none; padding-left:0;"></ul>
+            </div>
+
+        </main>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+
+</html>

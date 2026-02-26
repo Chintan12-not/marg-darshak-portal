@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <title>Super Admin Dashboard</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <div class="dashboard">
+        <aside class="sidebar">
+            <div class="sidebar-logo-container">
+                <img src="logo.png" alt="Logo" class="sidebar-logo">
+                <div class="sidebar-title">Marg Darshak<br>Portal</div>
+            </div>
+            <h2>Super Admin</h2>
+            <ul>
+                <li onclick="showTab('overview')">Overview</li>
+                <li onclick="showTab('manageMentees')">Manage Mentees</li>
+                <li onclick="showTab('manageMentors')">Manage Mentors</li>
+                <li onclick="showTab('manageAdmins')">Manage Admins</li>
+                <li onclick="showTab('manageGrievances')" style="color:#ef4444;">Grievance Redressal</li>
+                <li onclick="logout()">Logout</li>
+            </ul>
+        </aside>
+
+        <main class="content">
+
+            <div id="overview" class="tab active">
+                <h2>Super Admin Dashboard</h2>
+                <h3>System Overview</h3>
+                <p>Total Registered Users: <strong id="superTotalUsers"
+                        style="color:#818cf8; font-size:24px;">0</strong></p>
+                <p>Welcome, Super Administrator. From here, you have full control to view and delete any type of account
+                    (Mentees, Mentors, and Admins) from the platform.</p>
+            </div>
+
+            <div id="manageMentees" class="tab">
+                <h2>Manage Mentees</h2>
+                <h3 style="color:#ef4444;">Registered Mentees</h3>
+                <ul id="superMenteeList" style="list-style:none; padding-left:0;"></ul>
+            </div>
+
+            <div id="manageMentors" class="tab">
+                <h2>Manage Mentors</h2>
+                <h3 style="color:#ef4444;">Registered Mentors</h3>
+                <ul id="superMentorList" style="list-style:none; padding-left:0;"></ul>
+            </div>
+
+            <div id="manageAdmins" class="tab">
+                <h2>Manage Admins</h2>
+                <h3 style="color:#ef4444;">Registered Admins</h3>
+                <ul id="superAdminList" style="list-style:none; padding-left:0;"></ul>
+            </div>
+
+            <div id="manageGrievances" class="tab">
+                <h2>Formal Grievance Redressal (Super Admin View)</h2>
+                <div
+                    style="background:rgba(239, 68, 68, 0.1); padding: 15px; border-radius: 8px; margin-bottom: 25px; border: 1px solid rgba(239, 68, 68, 0.3);">
+                    <h3 style="margin-top:0; color:#ef4444;">High-Priority Formal Grievances</h3>
+                    <p style="font-size:13px; margin-bottom:0;">You have full system oversight of all grievances filed
+                        across the institution. You can resolve or completely purge grievance records from here.</p>
+                </div>
+                <ul id="superGrievanceList" style="list-style:none; padding-left:0;"></ul>
+            </div>
+
+        </main>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+
+</html>

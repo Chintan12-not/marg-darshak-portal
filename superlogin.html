@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <title>Super Admin Access</title>
+    <link rel="stylesheet" href="style.css">
+    <style>
+        .auth-body::before {
+            background: linear-gradient(135deg, rgba(30, 10, 15, 0.9), rgba(50, 20, 30, 0.95));
+        }
+    </style>
+</head>
+
+<body class="auth-body">
+
+    <div class="auth-container"
+        style="border-color: rgba(239, 68, 68, 0.3); box-shadow: 0 25px 50px -12px rgba(239, 68, 68, 0.2);">
+        <img src="logo.png" alt="Marg Darshak Logo" class="auth-logo">
+        <h1 style="color: #f87171;">Super Admin Access</h1>
+        <h3 id="formTitle">Authorized Personnel Only</h3>
+
+        <input type="email" id="superEmail" placeholder="Super Admin Email">
+        <div class="password-container">
+            <input type="password" id="superPassword" placeholder="Master Password">
+            <span class="password-toggle" onclick="toggleSuperPassword()">👁️</span>
+        </div>
+
+        <!-- Hidden secret setup logic just for this page -->
+        <button onclick="superLogin()" style="background:#ef4444;">Access Control</button>
+        <p id="superAuthMessage" style="color: #ef4444; font-size:13px;"></p>
+
+        <p style="font-size:12px; margin-top:15px; cursor:pointer; color:#ef4444; text-decoration:underline;"
+            onclick="initializeSuperAdmin()">
+            Initialize Master Account (First Time)
+        </p>
+        <p><a href="index.html" style="color:#94a3b8; font-size:12px; text-decoration:none;">Return to Main Portal</a>
+        </p>
+    </div>
+
+    <script>
+        function toggleSuperPassword() {
+            let pwField = document.getElementById("superPassword");
+            let toggleBtn = document.querySelector(".password-toggle");
+            if (pwField.type === "password") {
+                pwField.type = "text";
+                toggleBtn.innerText = "🫣";
+            } else {
+                pwField.type = "password";
+                toggleBtn.innerText = "👁️";
+            }
+        }
+
+        function superLogin() {
+            let email = document.getElementById("superEmail").value;
+            let password = document.getElementById("superPassword").value;
+            let users = JSON.parse(localStorage.getItem("users")) || [];
+
+            let user = users.find(u => u.email === email && u.password === password && u.role === "Super Admin");
+            if (!user) {
+                document.getElementById("superAuthMessage").innerText = "Access Denied.";
+                return;
+            }
+            localStorage.setItem("currentUser", JSON.stringify(user));
+            window.location = "superadmin.html";
+        }
+
+        function initializeSuperAdmin() {
+            let email = prompt("Set Master Email (e.g. root@portal.com):");
+            if (!email) return;
+            let password = prompt("Set Master Password:");
+            if (!password) return;
+
+            let users = JSON.parse(localStorage.getItem("users")) || [];
+            if (users.some(u => u.role === "Super Admin")) {
+                return alert("A master account already exists.");
+            }
+
+            users.push({ name: "Core System", email, password, role: "Super Admin", mentor: null });
+            localStorage.setItem("users", JSON.stringify(users));
+            alert("Master account initialized. You may now login.");
+        }
+    </script>
+</body>
+
+</html>

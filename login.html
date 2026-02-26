@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <title>Marg Darshak Portal</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body class="auth-body">
+
+    <div class="auth-container">
+        <img src="logo.png" alt="Marg Darshak Logo" class="auth-logo">
+        <h1>Marg Darshak Portal</h1>
+        <h3 id="formTitle">Login</h3>
+
+        <input type="text" id="name" placeholder="Full Name (Signup only)">
+        <input type="email" id="email" placeholder="Email">
+        <div class="password-container">
+            <input type="password" id="password" placeholder="Password">
+            <span class="password-toggle" onclick="togglePassword()">👁️</span>
+        </div>
+
+        <select id="role" style="display: none;">
+            <option value="Mentee">Mentee</option>
+            <option value="Mentor">Mentor</option>
+            <option value="Admin">Admin</option>
+        </select>
+
+        <button onclick="handleAuth()">Continue</button>
+
+        <p id="toggleText">
+            No account?
+            <span onclick="toggleMode()">Sign Up</span>
+        </p>
+
+        <p id="authMessage"></p>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+
+</html>
